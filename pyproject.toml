@@ -1,0 +1,125 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "domestikia"
+version = "0.1.0"
+description = "Sistema doméstico multiagente para compras, tareas, recordatorios, calendario y conocimiento del hogar."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { text = "MIT" }
+authors = [
+{ name = "DomestikIA" }
+]
+keywords = [
+"ai",
+"agents",
+"home-assistant",
+"llm",
+"telegram",
+"mongodb",
+"automation",
+]
+classifiers = [
+"Development Status :: 2 - Pre-Alpha",
+"Intended Audience :: Developers",
+"Programming Language :: Python :: 3.11",
+"Programming Language :: Python :: 3",
+"Typing :: Typed",
+]
+
+dependencies = [
+# Configuración y modelos de datos
+"pydantic>=2.8",
+"pydantic-settings>=2.4",
+"python-dotenv>=1.0",
+
+```
+# LLM
+"openai>=1.40",
+
+# Base de datos MongoDB Atlas / Compass
+"pymongo>=4.8",
+
+# Telegram bot
+"python-telegram-bot>=22.0",
+
+# Scheduler para recordatorios
+"apscheduler>=3.10",
+
+# Fechas y parsing de fechas
+"python-dateutil>=2.9",
+
+# CLI bonita para pruebas locales
+"rich>=13.7",
+```
+
+]
+
+[project.optional-dependencies]
+dev = [
+"pytest>=8.3",
+"pytest-cov>=5.0",
+"ruff>=0.6",
+]
+
+api = [
+"fastapi>=0.115",
+"uvicorn[standard]>=0.30",
+]
+
+[project.scripts]
+domestikia = "domestikia.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["domestikia"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = [
+"-ra",
+"--strict-markers",
+"--strict-config",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["domestikia", "tests"]
+
+[tool.ruff.lint]
+select = [
+"E",      # pycodestyle errors
+"F",      # pyflakes
+"I",      # isort/imports
+"B",      # flake8-bugbear
+"UP",     # pyupgrade
+"SIM",    # flake8-simplify
+"PTH",    # pathlib
+"RUF",    # reglas propias de Ruff
+]
+ignore = [
+"E501",   # longitud de línea: Ruff format ya se encarga
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+"S101",   # permite assert en tests
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.coverage.run]
+branch = true
+source = ["domestikia"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 70

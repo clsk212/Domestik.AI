@@ -1,0 +1,8 @@
+household_profile
+user_profile
+food_preference
+shopping_preference
+plant_info
+routine
+restriction
+note
